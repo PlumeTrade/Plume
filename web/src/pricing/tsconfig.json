@@ -1,0 +1,12 @@
+{
+  // Strict typecheck config for the quote-engine library. The repo root
+  // tsconfig only includes script/ + keeper/ (and excludes web/), so this
+  // file re-applies the exact same strict compilerOptions to web/src/pricing.
+  // Check with: npx tsc --noEmit -p web/src/pricing
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": {
+    "types": []
+  },
+  "include": ["./**/*.ts"],
+  "exclude": []
+}

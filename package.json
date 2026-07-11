@@ -1,0 +1,27 @@
+{
+  "name": "plume-infra",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Plume infrastructure: feed validation, e2e cycles, keeper, deploy tooling (Robinhood Chain)",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test:pricing": "vitest run web/src/pricing",
+    "validate-feed": "tsx script/validate-feed.ts",
+    "e2e": "tsx script/e2e-cycle.ts",
+    "keeper": "tsx keeper/settle-bot.ts",
+    "deploy-market": "tsx script/deploy-market.ts",
+    "treasury-ops": "tsx script/treasury-ops.ts",
+    "deploy-testnet-mocks": "tsx script/deploy-testnet-mocks.ts",
+    "feed-history": "tsx script/feed-history.ts",
+    "calibration-log": "tsx script/calibration-log.ts",
+    "calibration-compare": "tsx script/calibration-compare.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "viem": "^2.21.0",
+    "vitest": "^3.0.0"
+  }
+}

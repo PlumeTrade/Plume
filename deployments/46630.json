@@ -1,0 +1,26 @@
+{
+  "chainId": 46630,
+  "quote": "0xbf3a48af8645e2dafd67070204c7e9403edff9e9",
+  "factory": "0xe62f181563e413bfc8e8eb8a55dc44d47fd8a88b",
+  "plmToken": "0x9c733A7234Ec1715df2bBD34c4b169b6b4eB36E3",
+  "feeTreasury": "0xd94dE9e8750b7E7e3A90A8B7AC79795214bd46eD",
+  "markets": [
+    {
+      "underlyingSymbol": "TSLA",
+      "underlying": "0xC9f9c86933092BbbfFF3CCb4b105A4A94bf3Bd4E",
+      "feed": "0x2a70add445b877583b3354e9014387d966d95e57",
+      "call": "0xD1E3aFaeCaA514A33eeCF6F8781432c655873226",
+      "put": "0xe62c047878110A088C0313AF344F1aA37e3d6315",
+      "maxCollateral": "25000000000000000000 underlying / 5000000000 quote"
+    },
+    {
+      "underlyingSymbol": "AMD",
+      "underlying": "0x71178BAc73cBeb415514eB542a8995b82669778d",
+      "feed": "0x2a70add445b877583b3354e9014387d966d95e57",
+      "call": "0xd6CB0D1E4eFb5E862Eb89024b75dd76519525ffb",
+      "put": "0x44aFc68ef17799683F044EFDd0021a9E78d200be",
+      "maxCollateral": "25000000000000000000 underlying / 5000000000 quote"
+    }
+  ],
+  "deployBlock": 88805024
+}

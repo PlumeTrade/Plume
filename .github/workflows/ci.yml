@@ -1,0 +1,44 @@
+# CI: forge tests + TypeScript typecheck on every push/PR. Nothing merges red.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  forge:
+    name: forge test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+
+      - name: forge build
+        run: forge build
+
+      # EIP-170 compliance is regression-tested in test/Factory.t.sol;
+      # this report is informational.
+      - name: contract sizes (EIP-170 report)
+        run: forge build --sizes || true
+
+      - name: forge test
+        run: forge test -vvv
+
+  typecheck:
+    name: npm typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run typecheck
